@@ -1,10 +1,23 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import AuthLayout from './components/layout/AuthLayout.jsx';
+import Login from './pages/auth/Login.jsx';
+import Register from './pages/auth/Register.jsx';
+import ForgetPassword from './pages/auth/ForgetPassword.jsx';
+import ResetPassword from './pages/auth/ResetPassword.jsx';
+import Verification from './pages/auth/Verification.jsx';
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-background p-lg">
-      <div className="bg-surface text-foreground p-md rounded-lg shadow-card">
-        <h1 className="text-2xl">Link Vault</h1>
-        <p className="text-muted mt-sm">Your personal bookmark manager</p>
-      </div>
-    </div>
+    <Routes>
+      <Route element={<AuthLayout />}>
+        <Route index element={<Navigate to="/login" replace />} />
+        <Route path="login" element={<Login />} />
+        <Route path="register" element={<Register />} />
+        <Route path="forgot-password" element={<ForgetPassword />} />
+        <Route path="verify-otp" element={<Verification />} />
+        <Route path="reset-password" element={<ResetPassword />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Route>
+    </Routes>
   );
 }
